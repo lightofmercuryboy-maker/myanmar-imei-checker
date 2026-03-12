@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Myanmar CEIR IMEI Checker</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+text-align:center;
+margin-top:60px;
+}
+
+.box{
+background:white;
+width:340px;
+margin:auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#2b7cff;
+}
+
+input, textarea{
+width:90%;
+padding:10px;
+margin-top:10px;
+font-size:15px;
+}
+
+button{
+padding:10px 18px;
+margin-top:12px;
+background:#2b7cff;
+color:white;
+border:none;
+border-radius:6px;
+font-size:15px;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Myanmar CEIR</h2>
+
+<p>IMEI Checker Tool</p>
+
+<input id="imei" placeholder="IMEI (15 digits)">
+
+<br>
+
+<button onclick="checkIMEI()">Check IMEI</button>
+
+<p id="result"></p>
+
+<hr>
+
+<p>Multiple IMEI Check</p>
+
+<textarea id="list" rows="4" placeholder="IMEI list (one per line)"></textarea>
+
+<br>
+
+<button onclick="checkList()">Check List</button>
+
+</div>
+
+<script>
+
+function luhnCheck(imei){
+
+let sum=0;
+
+for(let i=0;i<14;i++){
+
+let num=parseInt(imei[i]);
+
+if(i%2==1){
+
+num*=2;
+
+if(num>9){
+num-=9;
+}
+
+}
+
+sum+=num;
+
+}
+
+let checkDigit=(10-(sum%10))%10;
+
+return checkDigit==imei[14];
+
+}
+
+function checkIMEI(){
+
+let imei=document.getElementById("imei").value;
+
+if(imei.length!=15){
+
+document.getElementById("result").innerHTML="IMEI must be 15 digits";
+
+return;
+
+}
+
+if(luhnCheck(imei)){
+
+document.getElementById("result").innerHTML="Valid IMEI";
+
+window.open("https://www.ceir.gov.mm","_blank");
+
+}else{
+
+document.getElementById("result").innerHTML="Invalid IMEI";
+
+}
+
+}
+
+function checkList(){
+
+let data=document.getElementById("list").value.split("\n");
+
+let output="";
+
+data.forEach(function(i){
+
+if(i.length==15 && luhnCheck(i)){
+
+output+=i+" : Valid<br>";
+
+}else{
+
+output+=i+" : Invalid<br>";
+
+}
+
+});
+
+document.getElementById("result").innerHTML=output;
+
+}
+
+</script>
+
+</body>
+
+</html>
